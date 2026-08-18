@@ -1,0 +1,469 @@
+/* =========================================================
+   Regional Solutions Swiper
+   The component is scoped to #regional-solutions-swiper so it
+   can be embedded into an existing website with minimal CSS conflicts.
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fff;
+  color: #151515;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#regional-solutions-swiper {
+  --rs-ink: #151515;
+  --rs-muted: #6d6a66;
+  --rs-brand: #7448d8;
+  --rs-line: #e5e1dc;
+  --rs-card: #f7f5f2;
+  --rs-radius: 24px;
+  --rs-max-width: 1290px;
+
+  padding: clamp(64px, 7vw, 96px) 0 clamp(52px, 6vw, 84px);
+  overflow: hidden;
+  background: #fff;
+}
+
+#regional-solutions-swiper img {
+  display: block;
+  max-width: 100%;
+}
+
+#regional-solutions-swiper a {
+  color: inherit;
+}
+
+#regional-solutions-swiper .regional-solutions__container {
+  width: min(var(--rs-max-width), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* Header */
+#regional-solutions-swiper .regional-solutions__head {
+  max-width: 880px;
+  margin: 0 auto clamp(42px, 5vw, 66px);
+  text-align: center;
+}
+
+#regional-solutions-swiper .regional-solutions__eyebrow {
+  margin: 0 0 12px;
+  color: #999590;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+#regional-solutions-swiper .regional-solutions__head h1 {
+  margin: 0;
+  color: var(--rs-ink);
+  font-size: clamp(32px, 3.2vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+
+#regional-solutions-swiper .regional-solutions__intro {
+  max-width: 790px;
+  margin: 17px auto 0;
+  color: var(--rs-muted);
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.65;
+}
+
+/* Swiper */
+#regional-solutions-swiper .regional-swiper {
+  width: 100%;
+  overflow: hidden;
+}
+
+#regional-solutions-swiper .swiper-slide {
+  height: auto;
+}
+
+/* Card */
+#regional-solutions-swiper .region-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 430px;
+  overflow: hidden;
+  border: 1px solid var(--rs-line);
+  border-radius: var(--rs-radius);
+  background: var(--rs-card);
+}
+
+#regional-solutions-swiper .region-card__media {
+  position: relative;
+  min-width: 0;
+  min-height: 430px;
+  overflow: hidden;
+  background: #ddd7cf;
+}
+
+#regional-solutions-swiper .region-card__media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .65s cubic-bezier(.2, .65, .25, 1);
+}
+
+/* 3D button and QR code */
+#regional-solutions-swiper .region-card__3d {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+}
+
+#regional-solutions-swiper .region-card__3d-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 13px 8px 10px;
+  border: 1px solid rgba(255,255,255,.78);
+  border-radius: 9px;
+  background: rgba(116,72,216,.96);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(32,25,20,.16);
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  transition: transform .22s ease, background .22s ease;
+}
+
+#regional-solutions-swiper .region-card__3d-button img {
+  width: 27px;
+  height: 27px;
+  object-fit: contain;
+}
+
+#regional-solutions-swiper .region-card__qr {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: 142px;
+  padding: 10px 10px 9px;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(31,26,22,.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(.98);
+  transform-origin: right bottom;
+  pointer-events: none;
+  transition: opacity .2s ease, visibility .2s ease, transform .2s ease;
+}
+
+#regional-solutions-swiper .region-card__qr::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  border-right: 1px solid rgba(0,0,0,.08);
+  border-bottom: 1px solid rgba(0,0,0,.08);
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+/* QR image is deliberately kept at exactly 120 × 120 px. */
+#regional-solutions-swiper .region-card__qr img {
+  width: 120px;
+  height: 120px;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+#regional-solutions-swiper .region-card__qr span {
+  display: block;
+  margin-top: 7px;
+  color: #5f5b57;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* Text area */
+#regional-solutions-swiper .region-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(34px, 4vw, 54px);
+}
+
+#regional-solutions-swiper .region-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 23px;
+  color: var(--rs-brand);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+#regional-solutions-swiper .region-card__body h2 {
+  max-width: 530px;
+  margin: 0;
+  color: var(--rs-ink);
+  font-size: clamp(30px, 3vw, 43px);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+
+#regional-solutions-swiper .region-card__body > p {
+  max-width: 550px;
+  margin: 22px 0 0;
+  color: var(--rs-muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+#regional-solutions-swiper .region-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin-top: 30px;
+  padding: 11px 17px;
+  border: 1px solid #d5d0ca;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--rs-ink);
+  font-size: 15px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform .22s ease, border-color .22s ease;
+}
+
+#regional-solutions-swiper .region-card__cta::after {
+  content: "→";
+  transition: transform .22s ease;
+}
+
+/* Navigation */
+#regional-solutions-swiper .regional-solutions__controls[hidden] {
+  display: none !important;
+}
+
+#regional-solutions-swiper .regional-solutions__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 46px;
+  margin-top: 30px;
+}
+
+#regional-solutions-swiper .regional-nav {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #ddd9d4;
+  border-radius: 50%;
+  background: #f8f8f8;
+  color: #171717;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
+}
+
+#regional-solutions-swiper .regional-nav svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#regional-solutions-swiper .regional-nav.swiper-button-disabled {
+  opacity: .38;
+  cursor: default;
+}
+
+#regional-solutions-swiper .regional-solutions__counter {
+  min-width: 48px;
+  color: #918d88;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-align: center;
+}
+
+/* Subtle content entrance on slide changes. */
+#regional-solutions-swiper .swiper-slide .region-card__body > * {
+  opacity: .42;
+  transform: translateY(8px);
+  transition: opacity .42s ease, transform .42s ease;
+}
+
+#regional-solutions-swiper .swiper-slide-active .region-card__body > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#regional-solutions-swiper .swiper-slide-active .region-card__body > :nth-child(2) { transition-delay: .05s; }
+#regional-solutions-swiper .swiper-slide-active .region-card__body > :nth-child(3) { transition-delay: .10s; }
+#regional-solutions-swiper .swiper-slide-active .region-card__body > :nth-child(4) { transition-delay: .15s; }
+
+@media (hover: hover) {
+  #regional-solutions-swiper .region-card__3d:hover .region-card__qr,
+  #regional-solutions-swiper .region-card__3d:focus-within .region-card__qr {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  #regional-solutions-swiper .region-card__3d-button:hover {
+    transform: translateY(-2px);
+    background: #6840c7;
+  }
+
+  #regional-solutions-swiper .swiper-slide-active .region-card:hover .region-card__media > img {
+    transform: scale(1.018);
+  }
+
+  #regional-solutions-swiper .region-card__cta:hover {
+    transform: translateY(-2px);
+    border-color: #b9b2aa;
+  }
+
+  #regional-solutions-swiper .region-card__cta:hover::after {
+    transform: translateX(4px);
+  }
+
+  #regional-solutions-swiper .regional-nav:not(.swiper-button-disabled):hover {
+    transform: translateY(-2px);
+    border-color: #c8c2bb;
+    background: #fff;
+  }
+}
+
+/* Tablet / mobile: image above, text below. Swiper touch remains enabled. */
+@media (max-width: 900px) {
+  #regional-solutions-swiper {
+    padding-top: 62px;
+  }
+
+  #regional-solutions-swiper .regional-solutions__container {
+    width: min(var(--rs-max-width), calc(100% - 32px));
+  }
+
+  #regional-solutions-swiper .region-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    border-radius: 20px;
+  }
+
+  #regional-solutions-swiper .region-card__media {
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+  }
+
+  #regional-solutions-swiper .region-card__body {
+    min-height: 310px;
+    padding: 30px;
+  }
+
+  /* Phones don't need to scan a QR code displayed on themselves. */
+  #regional-solutions-swiper .region-card__qr {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  #regional-solutions-swiper {
+    padding: 54px 0 48px;
+  }
+
+  #regional-solutions-swiper .regional-solutions__container {
+    width: calc(100% - 24px);
+  }
+
+  #regional-solutions-swiper .regional-solutions__head {
+    margin-bottom: 34px;
+  }
+
+  #regional-solutions-swiper .regional-solutions__head h1 {
+    font-size: 34px;
+  }
+
+  #regional-solutions-swiper .regional-solutions__intro {
+    font-size: 15px;
+  }
+
+  #regional-solutions-swiper .region-card__body {
+    min-height: 0;
+    padding: 25px 22px 28px;
+  }
+
+  #regional-solutions-swiper .region-card__body h2 {
+    font-size: 30px;
+  }
+
+  #regional-solutions-swiper .region-card__body > p {
+    margin-top: 17px;
+    font-size: 15px;
+  }
+
+  #regional-solutions-swiper .region-card__meta {
+    margin-bottom: 18px;
+  }
+
+  #regional-solutions-swiper .region-card__cta {
+    margin-top: 24px;
+  }
+
+  #regional-solutions-swiper .region-card__3d {
+    right: 13px;
+    bottom: 13px;
+  }
+
+  #regional-solutions-swiper .region-card__3d-button {
+    min-height: 40px;
+    padding: 6px 11px 6px 8px;
+  }
+
+  #regional-solutions-swiper .region-card__3d-button img {
+    width: 24px;
+    height: 24px;
+  }
+
+  #regional-solutions-swiper .regional-solutions__controls {
+    margin-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #regional-solutions-swiper *,
+  #regional-solutions-swiper *::before,
+  #regional-solutions-swiper *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
